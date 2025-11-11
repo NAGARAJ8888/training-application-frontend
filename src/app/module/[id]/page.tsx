@@ -92,7 +92,7 @@ export default function ModulePage() {
           throw new Error('No authentication token found');
         }
 
-        const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
+        const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ;
         const streamUrl = `${API_BASE_URL}/videos/${selectedContent.id}/stream`;
         
         console.log('Fetching video from:', streamUrl);
@@ -162,7 +162,7 @@ export default function ModulePage() {
           throw new Error('No authentication token found');
         }
 
-        const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
+        const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
         const downloadUrl = `${API_BASE_URL}/ppts/${selectedContent.id}/download`;
 
         console.log('Fetching PPT from:', downloadUrl);
@@ -240,7 +240,7 @@ export default function ModulePage() {
         throw new Error('No authentication token found');
       }
 
-      const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
+      const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
       const downloadUrl = `${API_BASE_URL}/ppts/${pptId}/download`;
 
       console.log('Downloading PPT from:', downloadUrl);

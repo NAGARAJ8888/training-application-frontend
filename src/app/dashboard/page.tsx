@@ -45,7 +45,7 @@ export default function DashboardPage() {
       try {
         setIsLoadingVideos(true);
         console.log('Fetching basic videos from backend...');
-        console.log('API Base URL:', process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api');
+        console.log('API Base URL:', process.env.NEXT_PUBLIC_API_URL);
         const videos = await getVideos({ type: 'basic' });
         console.log('Fetched basic videos:', videos);
         setBasicVideos(videos);
@@ -111,7 +111,7 @@ export default function DashboardPage() {
           throw new Error('No authentication token found');
         }
 
-        const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
+        const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
         const videoUrl = `${API_BASE_URL}/videos/${selectedVideo.id}/stream`;
         
         console.log('Fetching video from:', videoUrl);
@@ -474,7 +474,7 @@ export default function DashboardPage() {
                         </ul>
                         <div className="mt-3 space-y-1">
                           <p className="text-blue-400 text-xs font-mono break-all">
-                            API: {process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api'}
+                            API: {process.env.NEXT_PUBLIC_API_URL}
                           </p>
                           <p className="text-blue-400 text-xs font-mono break-all">
                             Endpoint: /videos/{selectedVideo.id}/stream
